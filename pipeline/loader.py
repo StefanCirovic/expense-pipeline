@@ -43,7 +43,9 @@ def load_claims(path: Path) -> list[Claim]:
 
 
 def save_results(path: Path, results: list[Result]) -> None:
-    with path.open("w", encoding="utf-8", newline="") as file:
+    """Write a temporary file first, so an interrupted run never leaves half a results file."""
+    temporary = path.with_name(path.name + ".tmp")
+    with temporary.open("w", encoding="utf-8", newline="") as file:
         writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["id", "category", "amount_eur", "decision", "reasoning"])
         for result in results:
@@ -56,6 +58,7 @@ def save_results(path: Path, results: list[Result]) -> None:
                     result.reasoning,
                 ]
             )
+    temporary.replace(path)
 
 
 def _parse_amount(value: str) -> Decimal | None:
