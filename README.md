@@ -10,23 +10,24 @@ You need Python 3.11 or newer.
 
 ```
 python -m venv .venv
-.venv\Scripts\activate            # Windows
-source .venv/bin/activate         # Linux and macOS
+.venv\Scripts\activate
 pip install -r requirements.txt
 ```
+
+On Linux and macOS the second command is `source .venv/bin/activate`.
 
 Set the API key (free, from [aistudio.google.com/api-keys](https://aistudio.google.com/api-keys)):
 copy `.env.example` to `.env` and put the key after `GEMINI_API_KEY=`. The `.env` file is ignored
 by git.
 
-```
-python main.py                    # processes data/claims.csv, writes results.csv
-python main.py --no-cache         # the same, but asks the AI again for every claim
-python evaluate.py                # compares results.csv with the expected answers
-pytest                            # tests, no API key needed
-```
+| Command | What it does |
+|---|---|
+| `python main.py` | processes `data/claims.csv` and writes `results.csv` |
+| `python main.py --no-cache` | the same, but asks the AI again for every claim |
+| `python evaluate.py` | compares `results.csv` with the expected answers |
+| `pytest` | runs the tests, no API key needed |
 
-A full run takes about four minutes because of the rate limit.
+A full run takes four to five minutes because of the rate limit.
 
 ## AI model
 
@@ -80,6 +81,15 @@ Where the policy leaves room, I chose:
   document and so cannot be partly approved.
 - **Items in `other` go to review**, because the policy has no rule for them.
 
+### Results of the committed run
+
+`results.csv` comes from a full run with the real model: 22 approved, 12 for manual review and 6
+rejected. It agrees with `tests/golden.csv` on all 40 claims. In the first run the model missed one
+case: claim 10 says "headset", but the receipt lists a game controller and a video game, and it was
+sent to review instead of being rejected as personal. I fixed that by defining personal items more
+clearly in the prompt and schema, not by adding a rule for that claim. Since the prompt was adjusted
+on the same 40 claims, full agreement here does not promise the same on new documents.
+
 ### Rate limits and errors
 
 - Requests are spaced to 12 per minute (`GEMINI_RPM`), and retries count too.
@@ -94,7 +104,8 @@ Where the policy leaves room, I chose:
 
 `tests/golden.csv` holds the category, amount and decision expected for all 40 claims. It was written
 from the documents and the policy before the first run, not from the model's answers, and the
-pipeline never reads it. After a change to the prompt or
+pipeline never reads it. One label was corrected later: the category of claim 10 is equipment, not other,
+because the game controller is a device and the larger part of the amount. After a change to the prompt or
 model, `python main.py --no-cache` followed by `python evaluate.py` lists every difference and exits
 with an error code, so it can block a merge in CI.
 

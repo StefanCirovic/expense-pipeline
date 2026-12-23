@@ -1,0 +1,41 @@
+id,category,amount_eur,decision,reasoning
+1,meal,22.00,REJECTED,"Alcohol is not reimbursed (Draft beer 0.5 l, Plum brandy 0.03 l)."
+2,software,480.00,MANUAL_REVIEW,"Equipment, software and services cost 480.00 EUR, over the 200.00 EUR limit for automatic approval. Reviewer should check that the purchase is needed and was agreed in advance."
+3,accommodation,110.00,APPROVED,The description matches the hotel accommodation receipt from Belgrade. The amount matches the document and is within policy.
+4,meal,60.00,APPROVED,The claim is supported by a restaurant receipt matching the described client lunch. The amount matches the document and is within policy.
+5,services,150.00,APPROVED,Conference room rental invoice matches the client presentation purpose. The amount matches the document and is within policy.
+6,meal,25.00,APPROVED,Lunch during the workday is supported by the receipt items. The amount matches the document and is within policy.
+7,software,80.00,APPROVED,The invoice details a project management software license matching the claim description. The amount matches the document and is within policy.
+8,meal,18.00,MANUAL_REVIEW,"The same document (Kod Lale Restaurant, No. 33311/2026) was also submitted in claim 23. Reviewer should check which submission is valid and that claim 23 is not paid as well."
+9,meal,95.00,REJECTED,"The client meal costs 95.00 EUR, over the 80.00 EUR limit."
+10,equipment,90.00,REJECTED,"Personal expenses are not reimbursed (Video game, sports simulation)."
+11,services,60.00,MANUAL_REVIEW,The business purpose is unclear: The description 'misc' is too vague to determine a business purpose for the services. Reviewer should check the purpose of the purchase with the employee.
+12,equipment,200.00,APPROVED,The description accurately reflects the purchased work equipment. The amount matches the document and is within policy.
+13,transport,10.00,REJECTED,The claimed 30.00 EUR does not match the document (10.00 EUR).
+14,software,49.00,APPROVED,The description matches the invoice for an icon pack license. The amount matches the document and is within policy.
+15,equipment,-20.00,MANUAL_REVIEW,This is a credit note for -20.00 EUR. Reviewer should check that the original purchase was reimbursed and the refund is settled.
+16,accommodation,115.00,APPROVED,The hotel invoice matches the stated business travel purpose. The amount matches the document and is within policy.
+17,accommodation,140.00,APPROVED,"The invoice confirms a business trip to Belgrade with lodging, dinner, and parking matching the claim. The amount matches the document and is within policy."
+18,equipment,450.00,MANUAL_REVIEW,"Equipment, software and services cost 450.00 EUR, over the 200.00 EUR limit for automatic approval. Reviewer should check that the purchase is needed and was agreed in advance."
+19,meal,24.80,APPROVED,Lunch receipt for two people matches the client meal claim. The amount matches the document and is within policy.
+20,transport,14.00,APPROVED,The taxi receipt supports the daytime business travel. The amount matches the document and is within policy.
+21,services,40.00,MANUAL_REVIEW,"The same document (Print Studio Plus, No. 32782/2026) was also submitted in claim 25. Reviewer should check which submission is valid and that claim 25 is not paid as well."
+22,accommodation,300.00,REJECTED,"Accommodation costs 150.00 EUR per night, over the 120.00 EUR limit."
+23,meal,18.00,MANUAL_REVIEW,"The same document (Kod Lale Restaurant, No. 33311/2026) was also submitted in claim 8. Reviewer should check which submission is valid and that claim 8 is not paid as well."
+24,transport,9.00,APPROVED,Clear business travel expense supported by the ticket receipt. The amount matches the document and is within policy.
+25,services,40.00,MANUAL_REVIEW,"The same document (Print Studio Plus, No. 32782/2026) was also submitted in claim 21. Reviewer should check which submission is valid and that claim 21 is not paid as well."
+26,services,150.00,APPROVED,The description matches the invoice items for an online course and technical book. The amount matches the document and is within policy.
+27,services,100.00,APPROVED,The invoice for contract translation services fully supports the claim's business purpose. The amount matches the document and is within policy.
+28,meal,40.00,REJECTED,"The meal costs 40.00 EUR, over the 30.00 EUR limit."
+29,other,45.00,MANUAL_REVIEW,"The policy has no rule for some of the items; the business purpose is unclear: The vague description and generic item names make the business purpose impossible to determine. Reviewer should check what exactly was bought and whether it is reimbursable, and the purpose of the purchase with the employee."
+30,equipment,530.00,MANUAL_REVIEW,"Equipment, software and services cost 530.00 EUR, over the 200.00 EUR limit for automatic approval. Reviewer should check that the purchase is needed and was agreed in advance."
+31,services,35.00,APPROVED,The coworking day pass invoice clearly supports the described workday in Ljubljana. The amount matches the document and is within policy.
+32,transport,12.00,APPROVED,The bus ticket from Novi Sad to Belgrade supports the travel claim. The amount matches the document and is within policy.
+33,transport,12.00,MANUAL_REVIEW,The document does not support the description: The taxi ride at 03:10 on a Saturday contradicts the claimed business meeting. Reviewer should check the business purpose with the employee.
+34,equipment,150.00,APPROVED,"The claim describes a work monitor, matching the receipt for a monitor. The amount matches the document and is within policy."
+35,software,-12.00,MANUAL_REVIEW,This is a credit note for -12.00 EUR. Reviewer should check that the original purchase was reimbursed and the refund is settled.
+36,services,120.00,APPROVED,The invoice item for room rental supports the team workshop description. The amount matches the document and is within policy.
+37,transport,59.90,APPROVED,The ticket route and date match the business travel description. The amount matches the document and is within policy.
+38,software,12.00,APPROVED,The invoice for CloudNote Pro software directly matches the description of a note-taking tool license. The amount matches the document and is within policy.
+39,transport,30.00,APPROVED,"The receipt details a monthly public transport pass, matching the claim. The amount matches the document and is within policy."
+40,meal,6.00,APPROVED,The receipt details a morning breakfast matching the business trip claim. The amount matches the document and is within policy.
