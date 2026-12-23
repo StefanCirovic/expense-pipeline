@@ -32,12 +32,13 @@ Company expense policy:
 
 Line items
 - List every line exactly as printed. Do not correct or invent amounts.
-- Give each line its own category, based on what was bought and not on who sold it:
+- Give each line its own category, based on what was bought and not on who sold it. The
+  category only says what kind of thing it is; is_personal says whether it is private.
   - meal: food and drinks, including alcohol
   - transport: tickets, passes, taxi, parking, fuel
   - accommodation: overnight stays only
-  - equipment: physical work tools such as computers, monitors and accessories
-  - software: licenses, subscriptions and digital assets
+  - equipment: devices, tools and accessories
+  - software: programs, licenses, subscriptions and digital assets
   - services: work or access provided by others, such as courses, printing,
     translation, installation, and rental of meeting rooms or workspace
   - other: only when nothing above fits, or the line does not say what was bought.

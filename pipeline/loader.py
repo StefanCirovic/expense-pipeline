@@ -20,7 +20,10 @@ class Policy:
 
 def load_policy(path: Path) -> Policy:
     data = tomllib.loads(path.read_text(encoding="utf-8"))
-    limits = {name: Decimal(str(value)) for name, value in data["limits"].items()}
+    limits = {
+        name: Decimal(str(value)).quantize(Decimal("0.01"))
+        for name, value in data["limits"].items()
+    }
     return Policy(text=data["policy"]["text"].strip(), **limits)
 
 

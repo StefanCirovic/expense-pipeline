@@ -192,7 +192,7 @@ def _purpose_findings(analysis: DocumentAnalysis) -> list[Finding]:
             return [
                 _review(
                     f"the business purpose is unclear: {reason}",
-                    "with the employee what was bought and why",
+                    "the purpose of the purchase with the employee",
                 )
             ]
     return []
@@ -206,7 +206,7 @@ def _conclude(findings: list[Finding], analysis: DocumentAnalysis) -> tuple[Deci
 
     if any(f.final for f in reviews) or (reviews and not rejections):
         reasons = "; ".join(f.reason for f in [*reviews, *rejections])
-        checks = "; ".join(f.check for f in reviews)
+        checks = ", and ".join(f.check for f in reviews)
         return Decision.MANUAL_REVIEW, f"{_sentence(reasons)} Reviewer should check {checks}."
     if rejections:
         return Decision.REJECTED, _sentence("; ".join(f.reason for f in rejections))

@@ -8,7 +8,7 @@ id,category,amount_eur,decision
 7,software,80.00,APPROVED
 8,meal,18.00,MANUAL_REVIEW
 9,meal,95.00,REJECTED
-10,other,90.00,REJECTED
+10,equipment,90.00,REJECTED
 11,services,60.00,MANUAL_REVIEW
 12,equipment,200.00,APPROVED
 13,transport,10.00,REJECTED

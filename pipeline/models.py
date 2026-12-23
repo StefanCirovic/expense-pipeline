@@ -48,7 +48,8 @@ class LineItem(BaseModel):
     category: Category
     is_alcohol: bool
     is_personal: bool = Field(
-        description="True only if the item is evidently for private use, not for work."
+        description="True if the item itself is for leisure or private life (such as games, toys, "
+        "gifts, clothing or cosmetics), whatever the claim says it is."
     )
     transport_type: Literal["public", "taxi", "other", "none"] = Field(
         description="'none' unless the category is transport."

@@ -58,9 +58,7 @@ def main() -> int:
         results = run(load_claims(args.claims), args.documents, policy, analyzer)
     except ServiceUnavailable as error:
         print(f"\nStopped, the AI service cannot be used: {error}")
-        print(
-            "results.csv was not changed. Finished claims are cached, so the next run continues from here."
-        )
+        print("results.csv was not changed. Finished claims are cached for the next run.")
         return 1
 
     save_results(args.output, results)
