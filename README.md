@@ -126,3 +126,8 @@ The rules are covered by unit tests that do not need the AI.
 - Conversion of other currencies with the exchange rate on the document date (now they go to review).
 - A history of processed documents, so duplicates are found across runs and not only within one file.
 - A small screen where the manager sees the PDF next to the reasoning and confirms or corrects it.
+
+## Tools used
+
+The code, tests, expected answers and this README were written with the help of an AI assistant
+(Claude).
