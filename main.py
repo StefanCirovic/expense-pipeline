@@ -45,7 +45,9 @@ def main() -> int:
     policy = load_policy(args.policy)
     analyzer = GeminiAnalyzer(
         client=genai.Client(
-            api_key=api_key, http_options=types.HttpOptions(timeout=REQUEST_TIMEOUT_MS)
+            api_key=api_key,
+            # The -latest model names exist only in v1beta.
+            http_options=types.HttpOptions(api_version="v1beta", timeout=REQUEST_TIMEOUT_MS),
         ),
         model=os.getenv("GEMINI_MODEL") or DEFAULT_MODEL,
         policy=policy,
@@ -57,7 +59,7 @@ def main() -> int:
     except ServiceUnavailable as error:
         print(f"\nStopped, the AI service cannot be used: {error}")
         print(
-            "Nothing was written. Finished claims are cached, so the next run continues from here."
+            "results.csv was not changed. Finished claims are cached, so the next run continues from here."
         )
         return 1
 
